@@ -1,30 +1,34 @@
-Welcome to naxsi wiki !
-* [[Understand naxsi's philosophy & design|philosophy]] (READ FIRST)
+ 1. Introduction
+ 2. Setup
+    - [x] [compiling nginx+naxsi](naxsi-compil)
+    - [x] [Basic nginx/naxsi configuration](naxsi-setup)
+    - [x] [installing nxapi](https://github.com/nbs-system/naxsi/tree/master/nxapi)
+ 3. Naxsi Configuration Directives
+    - [x] [whitelists](whitelists-bnf)
+    - [x] [rules](rules-bnf)
+    - [x] [checkrules](checkrules-bnf)
+    - [x] [requestdenied](requestdenied-bnf)
+    - [x] [naxsi directives index](directives)
+    - [x] [zoom : matchzones](matchzones-bnf)
+ 4. Naxsi Daily
+    - [x] [nxapi/nxtool](https://github.com/nbs-system/naxsi/tree/master/nxapi)
+    - [x] [spike](http://github.com/nbs-system/spike)
+    - [ ] ES/Kibana
+ 5. Naxsi Extras
+    - [x] [Raw Body Parsing](rawbody)
+    - [x] [libinjection integration](libinjection-integration)
+    - [x] [json support](json)
+    - [x] [runtime modifiers](runtime-modifiers)
+ 6. Examples
+    - [x] [whitelists examples](whitelists-examples)
+    - [x] [rules examples](rules-examples)
+ 7. Going deeper
+    - [x] [Understanding naxsi logs](naxsilogs)
+    - [x] [Runtime Modifiers](runtime-modifiers)
+    - [x] [Naxsi internal rules](internal-rules)
+ 8. Integration
+    - [x] [Fail2Ban integration](integration-fail2ban)
+    - [x] [AppArmor profile for naxsi](integration-apparmor)
+ 9. Legacy wiki
+    - [LEGACY WIKI](olds/Home)
 
-### Tutorials
-* [[Installing Naxsi|installation]]
-* [[Basic setup|BasicSetup]]
-* [[Naxsi on steroids (lua/ngx/* scripting)|dynamicmodifiers]]
-* [[FAQ|FAQ]]
-
-### Understanding Naxsi
-* [[Internal and core rules|embedded_rules]]
-* [[Understand Naxsi Whitelists|Whitelists]]
-* [[Understanding naxsi's rules syntax|RulesSyntax]]
-* [[Understanding Naxsi exceptions|NaxsiLogs]]
-* [[DeniedUrl & post_action|DeniedUrl]]
-* [[Libinjection integration|Libinjection]]
-
-
-### Learning tools
-* [nxapi]( https://github.com/nbs-system/naxsi/tree/master/nxapi )
-
-### Extras
-* [[Naxsi behaviour against obfuscated/complex payloads|naxsivsobfuscated]]
-* [[Naxsi behaviour against web app scanner|naxsivsappscan]]
-* [[A fail2ban profile for Naxsi|A-fail2ban-profile-for-Naxsi]]
-* [[How to create an AppArmor profile for Naxsi|How-to-create-an-Apparmor-profile-for-Naxsi]]
-* [[Unit tests, code coverage…|testing-and-stuff]]
-
-### Issues
-* [[Naxsi known bugs and limitations|Knownbugs]]

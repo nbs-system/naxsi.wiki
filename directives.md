@@ -1,0 +1,160 @@
+# Directives
+
+## DeniedUrl 
+ * alias: denied_url
+ * context: location
+
+`DeniedUrl` is a directive that indicates where naxsi will redirect (nginx's internal redirect) blocked requests.
+
+As the request might be modified during redirect (url & arguments), extra http headers orig_url (original url), 
+orig_args (original GET args) and naxsi_sig (NAXSI_FMT) are added.
+
+The headers that are forwarded to the location denied page are :
+
+NAXSI_HEADER_ORIG_URL "x-orig_url"
+NAXSI_HEADER_ORIG_ARGS "x-orig_args"
+NAXSI_HEADER_NAXSI_SIG "x-naxsi_sig"
+
+example:
+```
+location / {
+...
+DeniedUrl "/RequestDenied";
+}
+
+location /RequestDenied {
+return 418; #I'm a teapot
+}
+```
+
+## LearningMode
+ * alias: learning_mode
+ * context: location
+
+`LearningMode` if instructs naxsi to enable learning mode (don't honor `BLOCK` directive) in the location.
+
+example:
+```
+location /a {
+# request triggering BLOCK score won't be blocked here, but simply logued.
+LearningMode;
+}
+
+```
+
+## SecRulesEnabled
+ * alias: rules_enabled
+ * context: location
+
+`SecRulesEnabled` is a mandatory keyword to enable naxsi in a location.
+
+## SecRulesDisabled
+ * alias: rules_disabled
+ * context: location
+
+`SecRulesDisabled` can be used to explicitely disable naxsi in a location.
+
+## CheckRule
+ * alias: check_rule
+ * context: location
+
+See [CheckRule](checkrules-bnf)
+
+## BasicRule
+ * alias: basic_rule
+ * context: location
+
+A directive used to declare a [rule](rules-bnf) or a [whitelist](whitelist-bnf).
+
+## MainRule
+ * alias: main_rule
+ * context: http
+
+A directive used to declare a [rule](rule-bnf) or a [whitelist](whitelist-bnf).
+
+## LibInjectionXss
+ * alias: libinjection_xss
+ * context: location
+
+A directive to enable [libinjection's xss detection](libinjection-integration) on *all* part of the http request.
+
+## LibInjectionSql
+ * alias: libinjection_sql
+ * context: location
+
+A directive to enable [libinjection's sqli detection](libinjection-integration) on *all* part of the http request.
+
+## naxsi_extensive_log
+ * context: server
+ 
+A flag that can be set at [runtime](runtime-modifiers) to enable [naxsi extensive logs](naxsilogs#naxsi_exlog).
+
+```
+server {
+...
+
+ if ($remote_addr = "1.2.3.4") {
+  set $naxsi_extensive_log 1;
+ }
+ 
+location / {
+ ...
+ }
+}
+```
+
+## naxsi_flag_enable
+ * context: server
+ 
+A flag that can be set at [runtime](runtime-modifiers) to enable or disable naxsi.
+
+```
+server {
+ set $naxsi_flag_enable 1;
+ location / {
+ ...
+ }
+}
+```
+
+## naxsi_flag_learning
+ * context: server
+
+A flag that can be set at [runtime](runtime-modifiers) to enable or disable learning.
+
+```
+server {
+ set $naxsi_flag_learning 1;
+ location / {
+ ...
+ }
+}
+```
+
+## naxsi_flag_libinjection_sql
+ * context: server
+
+A flag that can be set at [runtime](runtime-modifiers) to enable or disable [libinjection's sql detection](libinjection-integration)
+
+```
+server {
+ set $naxsi_flag_libinjection_sql 1;
+ location / {
+ ...
+ }
+}
+```
+
+## naxsi_flag_libinjection_xss
+
+A flag that can be set at [runtime](runtime-modifiers) to enable or disable [libinjection's xss detection](libinjection-integration)
+
+```
+server {
+ set $naxsi_flag_libinjection_xss 1;
+ location / {
+ ...
+ }
+}
+```
+
