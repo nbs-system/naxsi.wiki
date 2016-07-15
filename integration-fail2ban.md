@@ -15,7 +15,7 @@ Very simple, create `/etc/fail2ban/filter.d/nginx-naxsi.conf` with:
 [INCLUDES]
 before = common.conf
 [Definition]
-failregex = NAXSI_FMT: ip=<HOST>
+failregex = NAXSI_FMT: ip=<HOST>&server=.*&uri=.*&learning=0
 ignoreregex =
 ```
 
