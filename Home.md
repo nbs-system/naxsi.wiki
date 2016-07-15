@@ -30,5 +30,5 @@
     - [x] [Fail2Ban integration](integration-fail2ban)
     - [x] [AppArmor profile for naxsi](integration-apparmor)
  9. Legacy wiki
-    - [LEGACY WIKI](olds/Home)
+    - [LEGACY WIKI](legacy)
 
