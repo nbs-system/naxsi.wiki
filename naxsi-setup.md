@@ -33,7 +33,7 @@ http {
   location / {
    #Enable naxsi
    SecRulesEnabled;
-   #Enable learning mide
+   #Enable learning mode
    LearningMode;
    #Define where blocked requests go
    DeniedUrl "/50x.html"; 
