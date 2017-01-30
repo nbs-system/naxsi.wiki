@@ -11,6 +11,7 @@ Go to [Rules Explanation](rules-bnf)
  * [Raw Body rules](#raw-body)
  * [LibInjection (XSS) Virtual Patching (>= 0.55rc1)](#libinjection-xss-virtual-patching)
  * [LibInjection (SQL) Virtual Patching (>= 0.55rc1)](#libinjection-sql-virtual-patching)
+ * [Negative URL rule](#negative-rule)
 
 
 ## 'generic' rules
