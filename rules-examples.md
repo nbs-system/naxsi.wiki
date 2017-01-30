@@ -112,5 +112,12 @@ Will drop any request for which libinjection detects content of GET var `foo` as
 MainRule "id:4241" "s:DROP" "d:libinj_sql" "mz:$ARGS_VAR:foo";
 ```
 
+### Negative rule
+
+Will drop any request for which the URL doesn't start with "/rest/"
+
+```
+MainRule "id:4241" negative "s:DROP" "rx:^/rest/" "mz:URL";
+```
 
 
