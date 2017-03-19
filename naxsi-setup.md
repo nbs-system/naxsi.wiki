@@ -112,4 +112,5 @@ _(here, nginx is being told to write logs to /tmp/naxsi_pipe which is a FIFO cre
 
 Now, you should be able to configure Kibana to setup a dashboard to visualize your naxsi data.
 
-This step is left as an exercise for the reader, see [https://www.elastic.co/guide/en/kibana/current/dashboard.html](Creating Kibana Dashboard).
+This step is left as an exercise for the reader, see 
+[Creating Kibana Dashboard](https://www.elastic.co/guide/en/kibana/current/dashboard.html).
