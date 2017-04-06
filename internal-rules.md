@@ -1,7 +1,7 @@
 # Internal rules
 
 Internal rules are rules that can be fired by naxsi, when request is incorrect or extremely unusual - or naxsi is not able to parse the request (ie. unknown content-type).
-
+Please note that those rules do not set an internal score, but usually just set the `block` flag of the request to `1`.
 
 You can whitelist those, but you should never have to do so.
 When whitelisting an internal rule, you might be disabling naxsi at least partially, so think twice about it.
