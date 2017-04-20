@@ -10,7 +10,7 @@ To install it from source, we need to fetch both nginx and naxsi sources.
 
 ```
  wget http://nginx.org/download/nginx-x.x.xx.tar.gz
- wget https://github.com/nbs-system/naxsi/archive/naxsi-x.xx.tar.gz
+ wget https://github.com/nbs-system/naxsi/archive/x.xx.x.tar.gz
  tar xvzf nginx-x.x.xx.tar.gz 
  tar xvzf naxsi-x.xx.tar.gz
  cd nginx-x.x.xx/
