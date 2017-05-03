@@ -37,7 +37,7 @@ BasicRule wl:4242 "mz:$ARGS_VAR:foo|$URL:/x";
 ```
 _ignore id 4242 in GET var named `foo` only on URL `/x`_
 
-As for rules, `$URL*` in match-zone is not enough to specifc the target zone.
+As for rules, `$URL*` in match-zone is not enough to specify the target zone.
 
 
 ### Notes
