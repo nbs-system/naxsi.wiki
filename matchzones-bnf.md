@@ -68,7 +68,7 @@ When regular expressions are needed :
 
 In whitelist context, *all* conditions must be satisfied :
 
-`BasicRule wl:X "mz:$ARGS_VAR:foo|$URL:/bar;` \
+`BasicRule wl:X "mz:$ARGS_VAR:foo|$URL:/bar";` \
 _id X is whitelisted in GET variable 'foo' on URL '/bar'_
 
 ### Rules matchzones
