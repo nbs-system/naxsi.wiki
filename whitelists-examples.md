@@ -74,7 +74,7 @@ BasicRule wl:1000 "mz:$URL_X:^/foo|$ARGS_VAR_X:^[0-9]";
 
 ### RAW_BODY whitelists
 
-See [RAW_BODY](zoom-rawbody) specificites first.
+See [RAW_BODY](rawbody) specificites first.
 
 Whitelists targeting RAW_BODY are written in the same way as any other BODY rule.
 
