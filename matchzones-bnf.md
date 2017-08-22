@@ -58,7 +58,7 @@ In most situations, variable name and url can be predicted, and a static mz can 
 
 When regular expressions are needed :
 
-[[Images/mz_str.png|StaticMatchZone]]
+[[Images/mz_rx.png|StaticMatchZone]]
 
 *note:* You CANNOT mix regex (`$URL_X`) and static (`$ARGS_VAR`) in a rule.
 
