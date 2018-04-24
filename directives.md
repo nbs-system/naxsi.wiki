@@ -33,14 +33,17 @@ return 418; #I'm a teapot
 
 `LearningMode` if instructs naxsi to enable learning mode (don't honor `BLOCK` directive) in the location.
 
-example:
-```
+For example:
+
+```nginx
 location /a {
 # request triggering BLOCK score won't be blocked here, but simply logued.
 LearningMode;
 }
-
 ```
+
+Keep in mind that internal rules (those with an `id` inferior to 1000) will drop the request even in learning mode, because it means that something fishy is going on, since naxsi can't correctly process the request.
+You can of course apply [whitelist](https://github.com/nbs-system/naxsi/wiki/whitelists-bnf) if those are false-positives.
 
 ## SecRulesEnabled
  * alias: rules_enabled
