@@ -1,6 +1,6 @@
  1. Introduction
  2. Setup
-    - [x] [compiling nginx+naxsi](naxsi-compil)
+    - [x] [compiling nginx+naxsi](naxsi-compile)
     - [x] [Basic nginx/naxsi configuration](naxsi-setup)
     - [x] [installing nxapi](https://github.com/nbs-system/naxsi/tree/master/nxapi)
  3. Naxsi Configuration Directives
