@@ -32,4 +32,5 @@
     - [x] [AppArmor profile for naxsi](integration-apparmor)
  9. Legacy wiki
     - [LEGACY WIKI](legacy)
+    - [Old FAQ](olds-faq)
 
