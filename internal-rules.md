@@ -95,3 +95,10 @@ See [libinjection](libinjection-integration).
 
 See [libinjection](libinjection-integration).
 
+## no_rules
+ * id: 19
+ * action: drop
+ * impact: no rules checked
+
+Raised when naxsi isn't configured with any MainRules.
+
