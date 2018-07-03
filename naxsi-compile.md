@@ -29,7 +29,7 @@ Naxsi should not require any specific dependencies :
  make install
 ``` 
 
-An exemple "building" options being here :
+An example "building" options being here :
 
 ``` 
  ./configure --conf-path=/etc/nginx/nginx.conf --add-module=../naxsi-x.xx/naxsi_src/ \
