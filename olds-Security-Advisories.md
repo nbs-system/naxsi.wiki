@@ -1,6 +1,10 @@
 # Security Advisories
 _Because nobody's perfect and coding while drunk is dangerous !_
 
+## Reporting Vulnerabilities and Security Issues
+
+[As stated on the project's homepage](https://github.com/nbs-system/naxsi#security-issues), you can send me an email directly. Or, you can use the [issues](https://github.com/nbs-system/naxsi/issues)
+
 ## NO-CVE: [Medium-Low] Potential bypass on SQL keywords for IIS/ASP
 * Rated : Medium-Low
 * Date : 26 March 2013

@@ -27,6 +27,7 @@
     - [x] [Runtime Modifiers](runtime-modifiers)
     - [x] [Naxsi internal rules](internal-rules)
     - [x] [Contributing to naxsi](Contributing)
+    - [x] [Vulnerability management](old-Security-Advisories)
  8. Integration
     - [x] [Fail2Ban integration](integration-fail2ban)
     - [x] [AppArmor profile for naxsi](integration-apparmor)
