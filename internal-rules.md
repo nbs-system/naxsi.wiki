@@ -102,3 +102,8 @@ See [libinjection](libinjection-integration).
 
 Raised when naxsi isn't configured with any MainRules.
 
+## bad_utf8
+ * id: 20
+ * action: drop
+
+Raised when [surrogate utf8](https://tools.ietf.org/html/rfc3629) is detected.
