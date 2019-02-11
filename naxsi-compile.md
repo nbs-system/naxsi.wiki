@@ -1,50 +1,186 @@
-# Compilation
+*Note: This process is intended to run on a fully up-to-date Debian Stretch, that follows [installation best practices](https://www.ssi.gouv.fr/guide/recommandations-de-securite-relatives-a-un-systeme-gnulinux/)*
 
+### Build dependencies
 
-__We are going to cover naxsi/nginx compilation from sources.
-Refer to your distribution or 3rd party for existing packages.__
+- GCC
+- make
+- nginx :)
+- libpcre3-dev
 
+### Get naxsi
 
-Naxsi should be working with all Nginx versions superior to 0.8.X.
-To install it from source, we need to fetch both nginx and naxsi sources.
+You can download naxsi from the releases page [here](https://github.com/nbs-system/naxsi/releases)
+Get the latest release source code and the corresponding signature file (`0.56` at the time of writing) : 
+
+```shell
+usr@008885ac189c:~$ export NAXSI_VER=0.56
+usr@008885ac189c:~$ wget https://github.com/nbs-system/naxsi/archive/$NAXSI_VER.tar.gz -O naxsi_$NAXSI_VER.tar.gz
+usr@008885ac189c:~$ wget https://github.com/nbs-system/naxsi/releases/download/$NAXSI_VER/naxsi-$NAXSI_VER.tar.gz.asc -O naxsi_$NAXSI_VER.tar.gz.asc
+usr@008885ac189c:~$ gpg --recv-key 251A28DE2685AED
+usr@008885ac189c:~$ gpg --verify naxsi_$NAXSI_VER.tar.gz.asc
+usr@008885ac189c:~$ rm naxsi_$NAXSI_VER.tar.gz.asc
+```
+
+### Get Nginx
+
+Next, you need to get the source code for the nginx version you are running (in this example, we are using the nginx from the debian stretch repository) : 
+
+```shell
+usr@008885ac189c:~$ export NGINX_VER=1.10.3
+usr@008885ac189c:~$ wget https://nginx.org/download/nginx-$NGINX_VER.tar.gz
+usr@008885ac189c:~$ wget https://nginx.org/download/nginx-$NGINX_VER.tar.gz.asc
+usr@008885ac189c:~$ gpg --recv-key 520A9993A1C052F8
+usr@008885ac189c:~$ gpg --verify nginx-$NGINX_VER.tar.gz.asc
+usr@008885ac189c:~$ rm nginx-$NGINX_VER.tar.gz.asc 
+```
+
+If the signature fails, check that both files have been correctly downloaded and are not corrupted.
+
+### Build naxsi as a dynamic extension
+
+First, extract the source code : 
+```shell    
+usr@008885ac189c:~$ tar vxf naxsi_$NAXSI_VER.tar.gz 
+usr@008885ac189c:~$ tar vxf nginx-$NGINX_VER.tar.gz 
+usr@008885ac189c:~$ cd nginx-$NGINX_VER  
+usr@008885ac189c:~/nginx-1.10.3$ ./configure --add-dynamic-module=../naxsi-$NAXSI_VER/naxsi_src/
+usr@008885ac189c:~/nginx-1.10.3$ make modules
+```
+The resulting `ngx_http_naxsi_module.so` will be located in the `objs` directory.
+Copy it to your nginx server, in `/etc/nginx/modules/`.
+Also copy `naxsi_core.rules` to `/etc/nginx/`.
+
+### Basic setup
+
+#### Main configuration
+
+You need to tell nginx to load the naxsi module and naxsi core rules (if you don't load them, naxsi will block every requests) : 
+
+```shell
+usr@008885ac189c:~$ cat /etc/nginx/nginx.conf
+...
+http {
+    load_module /etc/nginx/modules/ngx_http_naxsi_module.so; # load naxsi
+    include /etc/nginx/naxsi_core.rules; # load naxsi core rules
+    ...
+}
+...
 
 ```
- wget http://nginx.org/download/nginx-x.x.xx.tar.gz
- wget https://github.com/nbs-system/naxsi/archive/x.xx.x.tar.gz
- tar xvzf nginx-x.x.xx.tar.gz 
- tar xvzf naxsi-x.xx.tar.gz
- cd nginx-x.x.xx/
+
+Naxsi works on a per-location basis, meaning you can only enable it inside a location : 
+```python 
+server {
+...
+
+    location / { # naxsi is enabled, and in learning mode
+
+        SecRulesEnabled; #enable naxsi
+        LearningMode; #enable learning mode
+        LibInjectionSql; #enable libinjection support for SQLI
+        LibInjectionXss; #enable libinjection support for XSS
+
+        DeniedUrl "/RequestDenied"; #the location where naxsi will redirect the request when it is blocked
+        CheckRule "$SQL >= 8" BLOCK; #the action to take when the $SQL score is superior or equal to 8
+        CheckRule "$RFI >= 8" BLOCK;
+        CheckRule "$TRAVERSAL >= 5" BLOCK;
+        CheckRule "$UPLOAD >= 5" BLOCK;
+        CheckRule "$XSS >= 8" BLOCK;
+
+
+        proxy_pass http://127.0.0.1;
+        ....
+    }
+
+    location /admin { # naxsi is disabled 
+
+        SecRulesDisabled; #optional, naxsi is disabled by default
+        
+        allow 1.2.3.4;
+        deny all;
+        proxy_pass http://127.0.0.1;
+        ....
+    }
+
+    location /vuln_page.php { # naxsi is enabled, and is *not* in learning mode
+
+        SecRulesEnabled;
+        proxy_pass http://127.0.0.1;
+    }
+    
+    location /RequestDenied {
+        internal;
+        return 403;
+    }
+...
+
+}
 ```
 
-Naxsi should not require any specific dependencies :
-  * `libpcre` is already required by nginx
-  * `libssl` is already required by nginx for https
-  * `zlib` and `gzip` as well
+#### Whitelist
 
+As naxsi uses a whitelist approach, a lot of false positives may be generated, potentially dropping legitimate requests.
+To prevent this, whitelists must be written (either manually or with [nx-tool](https://github.com/nbs-system/nxtool-ng)).
+For example, if you have an e-commerce website that sells furniture, people will be likely to search for something like `table`. Unfortunately, `table` is also a SQL keyword, which will trigger naxsi.
+To prevent this, you can write a whitelist telling naxsi to allow the `table` keyword in the search form (assuming the search form in on `/search`) : 
 
+```python
+server {
+    
+    location / {
+        SecRulesEnabled; #enable naxsi
+        LearningMode; #enable learning mode
+        LibInjectionSql; #enable libinjection support for SQLI
+        LibInjectionXss; #enable libinjection support for XSS
 
-``` 
- ./configure --add-module=../naxsi-x.xx/naxsi_src/ [add/remove your favorite/usual options]
- make
- make install
-``` 
+        DeniedUrl "/RequestDenied"; #the location where naxsi will redirect the request when it is blocked
+        CheckRule "$SQL >= 8" BLOCK; #the action to take when the $SQL score is superior or equal to 8
+        CheckRule "$RFI >= 8" BLOCK;
+        CheckRule "$TRAVERSAL >= 5" BLOCK;
+        CheckRule "$UPLOAD >= 5" BLOCK;
+        CheckRule "$XSS >= 8" BLOCK;
 
-An example "building" options being here :
+        BasicRule wl:1000 "mz:$URL:/search|$ARGS_VAR:q";
+        proxy_pass http://127.0.0.1;
+        ....
+        
+    }    
+    
+}
+```
 
-``` 
- ./configure --conf-path=/etc/nginx/nginx.conf --add-module=../naxsi-x.xx/naxsi_src/ \
- --error-log-path=/var/log/nginx/error.log --http-client-body-temp-path=/var/lib/nginx/body \
- --http-fastcgi-temp-path=/var/lib/nginx/fastcgi --http-log-path=/var/log/nginx/access.log \
- --http-proxy-temp-path=/var/lib/nginx/proxy --lock-path=/var/lock/nginx.lock \
- --pid-path=/var/run/nginx.pid --with-http_ssl_module \
- --without-mail_pop3_module --without-mail_smtp_module \
- --without-mail_imap_module --without-http_uwsgi_module \
- --without-http_scgi_module --with-ipv6 --prefix=/usr
-``` 
+See [here](https://github.com/nbs-system/naxsi/wiki/whitelists-bnf) and [here](https://github.com/nbs-system/naxsi/wiki/whitelists-examples) for more informations about whitelists.
 
+#### Blacklist
 
-**IMPORTANT**
+You can also create blacklist with naxsi, allowing you to drop requests even when  in learning mode.
+Let's imagine a PHP script (`/vuln_page.php`) vulnerable to an unquoted SQLI in the `id` parameter, a typical exploitation would look like this : 
+```
+GET /vuln_page.php?id=1'+or+1=1/*
+```
+You can use naxsi to virtually patch this vulnerabilty by adding a blacklist denying every requests on `/vuln_page.php` where the `id` parameter contains anything other than a number (in this example, the blacklist will only apply to the `/` location, you can use `MainRule` and put it outside in the `http` block to make it global):
 
-You need to remember this :
-NGINX will decide the order of modules according the order of the module's directive in nginx's ./configure. So, no matter what (except you really know what you are doing) put naxsi first in your ./configure.
-If you don't do so, you might run into various problems, from random / unpredictable behaviors to non-effective WAF.
+```python
+server {
+    
+    location / {
+        SecRulesEnabled; #enable naxsi
+        LearningMode; #enable learning mode
+        LibInjectionSql; #enable libinjection support for SQLI
+        LibInjectionXss; #enable libinjection support for XSS
+
+        DeniedUrl "/RequestDenied"; #the location where naxsi will redirect the request when it is blocked
+        CheckRule "$SQL >= 8" BLOCK; #the action to take when the $SQL score is superior or equal to 8
+        CheckRule "$RFI >= 8" BLOCK;
+        CheckRule "$TRAVERSAL >= 5" BLOCK;
+        CheckRule "$UPLOAD >= 5" BLOCK;
+        CheckRule "$XSS >= 8" BLOCK;
+
+        BasicRule id:4242 "mz:$URL:/vuln_page.php|$ARGS_VAR:id" "rx:[^\d]+" "s:DROP" "msg:blacklist for SQLI in /vuln_page.php";
+        proxy_pass http://127.0.0.1;
+        ....
+        
+    }    
+    
+}
+```
