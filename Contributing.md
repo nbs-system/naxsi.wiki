@@ -11,7 +11,7 @@ We're happily taking patches, contributions, improvements, please see below :
 
 ### NxTool/NxAPI
 
- * Peer review by other developpers
+ * Peer review by other developers
  * General interest for the feature
 
 Thanks in advance !
