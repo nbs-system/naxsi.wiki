@@ -16,7 +16,7 @@ Get the latest release source code and the corresponding signature file (`0.56` 
 usr@008885ac189c:~$ export NAXSI_VER=0.56
 usr@008885ac189c:~$ wget https://github.com/nbs-system/naxsi/archive/$NAXSI_VER.tar.gz -O naxsi_$NAXSI_VER.tar.gz
 usr@008885ac189c:~$ wget https://github.com/nbs-system/naxsi/releases/download/$NAXSI_VER/naxsi-$NAXSI_VER.tar.gz.asc -O naxsi_$NAXSI_VER.tar.gz.asc
-usr@008885ac189c:~$ gpg --recv-key 251A28DE2685AED
+usr@008885ac189c:~$ gpg --recv-key 251A28DE2685AED4
 usr@008885ac189c:~$ gpg --verify naxsi_$NAXSI_VER.tar.gz.asc
 usr@008885ac189c:~$ rm naxsi_$NAXSI_VER.tar.gz.asc
 ```
