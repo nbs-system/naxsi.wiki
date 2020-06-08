@@ -59,8 +59,9 @@ You need to tell nginx to load the naxsi module and naxsi core rules (if you don
 ```shell
 usr@008885ac189c:~$ cat /etc/nginx/nginx.conf
 ...
+load_module /etc/nginx/modules/ngx_http_naxsi_module.so; # load naxsi
+
 http {
-    load_module /etc/nginx/modules/ngx_http_naxsi_module.so; # load naxsi
     include /etc/nginx/naxsi_core.rules; # load naxsi core rules
     ...
 }
