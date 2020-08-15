@@ -124,7 +124,7 @@ This step is left as an exercise for the reader, see
 
 Golden Setup 
 
-Blocking = mod_security
+Blacklisting = mod_security
 
 WAF = naxsi
 
