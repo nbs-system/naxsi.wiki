@@ -117,3 +117,27 @@ Now, you should be able to configure Kibana to setup a dashboard to visualize yo
 
 This step is left as an exercise for the reader, see 
 [Creating Kibana Dashboard](https://www.elastic.co/guide/en/kibana/current/dashboard.html).
+
+
+
+### Configuration - DataDog
+
+Golden Setup 
+
+Blocking = mod_security
+
+WAF = naxsi
+
+https://gist.github.com/marcinguy/3a106991d3a84995efacc473f8db21a9
+
+You can get logs to DataDog very easily using this ngrok rule:
+
+ngrok rule
+```
+myParsingrule %{date("yyyy/MM/dd HH:mm:ss"):connect_date} \[%{word:status}\] %{number:id}\#0: \*%{number:value} %{data::json}
+```
+
+Than you will see a nice DashBoard of Attacks
+
+[[https://user-images.githubusercontent.com/20355405/90318948-4c52a700-df34-11ea-8521-259551b5322e.png]]
+
