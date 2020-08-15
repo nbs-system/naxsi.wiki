@@ -1,0 +1,1 @@
+You can list which IP, ie your internal Network, should be always allowed and never blocked.
