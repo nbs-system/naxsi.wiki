@@ -12,7 +12,7 @@
     * [Whitelists](whitelists-bnf)
     * [CheckRules](checkrules-bnf)
     * [RequestDenied](requestdenied-bnf)
-    * [WhitelistFile](whitelistfile-bnf)
+    * [WhitelistFile](WhitelistFile)
   * **location /RequestDenied**
     * return HTTP error code, post-processing ...
 
