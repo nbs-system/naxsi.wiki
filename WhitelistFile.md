@@ -1,1 +1,1 @@
-You can list which IP, ie your internal Network, should be always allowed and never blocked.
+You can list which IP, ie your internal Network, should be always allowed and never blocked. IP is taken from X-Forwarder-for: header.
