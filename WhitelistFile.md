@@ -1,1 +1,1 @@
-You can list which IP, CIDR (i.e 192.168.0.1/24), ie your internal Network, should be always allowed and never blocked. IP is taken from X-Forwarder-for: header.
+You can list which IP, CIDR (i.e 192.168.0.1/24), i.e your internal Network, should be always allowed and never blocked. IP is taken from X-Forwarder-for: header.
