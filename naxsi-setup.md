@@ -132,7 +132,7 @@ https://gist.github.com/marcinguy/3a106991d3a84995efacc473f8db21a9
 
 You can get logs to DataDog very easily using this ngrok rule:
 
-ngrok rule
+Grok Parser rule
 ```
 myParsingrule %{date("yyyy/MM/dd HH:mm:ss"):connect_date} \[%{word:status}\] %{number:id}\#0: \*%{number:value} %{data::json}
 ```
