@@ -43,8 +43,8 @@ First, extract the source code :
 usr@008885ac189c:~$ tar vxf naxsi_$NAXSI_VER.tar.gz 
 usr@008885ac189c:~$ tar vxf nginx-$NGINX_VER.tar.gz 
 usr@008885ac189c:~$ cd nginx-$NGINX_VER  
-usr@008885ac189c:~/nginx-1.10.3$ ./configure --add-dynamic-module=../naxsi-$NAXSI_VER/naxsi_src/
-usr@008885ac189c:~/nginx-1.10.3$ make modules
+usr@008885ac189c:~/nginx-X.YY.Z$ ./configure --add-dynamic-module=../naxsi-$NAXSI_VER/naxsi_src/
+usr@008885ac189c:~/nginx-X.YY.Z$ make modules
 ```
 The resulting `ngx_http_naxsi_module.so` will be located in the `objs` directory.
 Copy it to your nginx server, in `/etc/nginx/modules/`.
@@ -62,8 +62,8 @@ usr@008885ac189c:~$ nginx -V
 Then pass them to `./configure`.
 
 ```shell    
-usr@008885ac189c:~/nginx-1.10.3$ ./configure <FLAGS FROM ABOVE COMMAND> --add-dynamic-module=../naxsi-$NAXSI_VER/naxsi_src/
-usr@008885ac189c:~/nginx-1.10.3$ make modules
+usr@008885ac189c:~/nginx-X.YY.Z$ ./configure <FLAGS FROM ABOVE COMMAND> --add-dynamic-module=../naxsi-$NAXSI_VER/naxsi_src/
+usr@008885ac189c:~/nginx-X.YY.Z$ make modules
 ```
 This will ensure module will be compatible with your nginx and will load properly.
 
