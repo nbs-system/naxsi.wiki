@@ -50,6 +50,24 @@ The resulting `ngx_http_naxsi_module.so` will be located in the `objs` directory
 Copy it to your nginx server, in `/etc/nginx/modules/`.
 Also copy `naxsi_core.rules` to `/etc/nginx/`.
 
+
+### Build naxsi as a dynamic extension for nginx from your distribution package (i.e Ubuntu)
+
+You need to build the module with the same flags as your NGINX server package was compiled
+
+Execute this to list them:
+```shell    
+usr@008885ac189c:~$ nginx -V 
+```
+Then pass them to `./configure`.
+
+```shell    
+usr@008885ac189c:~/nginx-1.10.3$ ./configure <FLAGS FROM ABOVE COMMAND> --add-dynamic-module=../naxsi-$NAXSI_VER/naxsi_src/
+usr@008885ac189c:~/nginx-1.10.3$ make modules
+```
+This will ensure module will be compatible with your nginx and will load properly.
+
+
 ### Basic setup
 
 #### Main configuration
