@@ -130,14 +130,21 @@ WAF = naxsi
 
 https://gist.github.com/marcinguy/3a106991d3a84995efacc473f8db21a9
 
-You can get logs to DataDog very easily using this ngrok rule:
+You can get logs to DataDog very easily using this Grok rule:
 
 Grok Parser rule
 ```
 ​myParsingrule %{date("yyyy/MM/dd HH:mm:ss"):connect_date} \[%{word:status}\] %{number:id}\#%{number:id2}: \*%{number:value} %{data::json}
 ```
 
-Than you will see a nice DashBoard of Attacks
+Then you will see a nice DashBoard of Attacks
 
 [[https://user-images.githubusercontent.com/20355405/90318948-4c52a700-df34-11ea-8521-259551b5322e.png]]
+
+You can also sent alerts to Slack:
+
+[[https://user-images.githubusercontent.com/20355405/92943641-52fd0d00-f453-11ea-99ee-411d9ea33105.png]]
+
+You just built an Open Source WAF with Dashboard.
+
 
