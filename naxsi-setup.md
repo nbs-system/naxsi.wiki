@@ -137,7 +137,7 @@ Grok Parser rule
 ​myParsingrule %{date("yyyy/MM/dd HH:mm:ss"):connect_date} \[%{word:status}\] %{number:id}\#%{number:id2}: \*%{number:value} %{data::json}
 ```
 
-Then you will see a nice DashBoard of Attacks
+Then you will see a nice Dashboard of Attacks
 
 [[https://user-images.githubusercontent.com/20355405/90318948-4c52a700-df34-11ea-8521-259551b5322e.png]]
 
@@ -145,6 +145,6 @@ You can also send alerts to Slack:
 
 [[https://user-images.githubusercontent.com/20355405/92943641-52fd0d00-f453-11ea-99ee-411d9ea33105.png]]
 
-You just built an Open Source WAF with Dashboard.
+You just built an Open Source WAF solution with Alerts and Dashboard.
 
 
