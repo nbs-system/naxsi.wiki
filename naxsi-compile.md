@@ -13,7 +13,7 @@ You can download naxsi from the releases page [here](https://github.com/nbs-syst
 Get the latest release source code and the corresponding signature file (`0.56` at the time of writing) : 
 
 ```shell
-usr@008885ac189c:~$ export NAXSI_VER=0.56
+usr@008885ac189c:~$ export NAXSI_VER=1.0
 usr@008885ac189c:~$ wget https://github.com/nbs-system/naxsi/archive/$NAXSI_VER.tar.gz -O naxsi_$NAXSI_VER.tar.gz
 usr@008885ac189c:~$ wget https://github.com/nbs-system/naxsi/releases/download/$NAXSI_VER/naxsi-$NAXSI_VER.tar.gz.asc -O naxsi_$NAXSI_VER.tar.gz.asc
 usr@008885ac189c:~$ gpg --keyserver keyserver.ubuntu.com --recv-key 498C46FF087EDC36E7EAF9D445414A82A9B22D78
