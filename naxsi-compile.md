@@ -10,7 +10,7 @@
 ### Get naxsi
 
 You can download naxsi from the releases page [here](https://github.com/nbs-system/naxsi/releases)
-Get the latest release source code and the corresponding signature file (`0.56` at the time of writing) : 
+Get the latest release source code and the corresponding signature file : 
 
 ```shell
 usr@008885ac189c:~$ export NAXSI_VER=1.0
