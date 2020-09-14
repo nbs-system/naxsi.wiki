@@ -29,7 +29,7 @@ Next, you need to get the source code for the nginx version you are running (in 
 usr@008885ac189c:~$ export NGINX_VER=1.10.3
 usr@008885ac189c:~$ wget https://nginx.org/download/nginx-$NGINX_VER.tar.gz
 usr@008885ac189c:~$ wget https://nginx.org/download/nginx-$NGINX_VER.tar.gz.asc
-usr@008885ac189c:~$ gpg --keyserver keyserver.ubuntu.com --recv-key 498C46FF087EDC36E7EAF9D445414A82A9B22D78
+usr@008885ac189c:~$ gpg --recv-key 520A9993A1C052F8
 usr@008885ac189c:~$ gpg --verify nginx-$NGINX_VER.tar.gz.asc
 usr@008885ac189c:~$ rm nginx-$NGINX_VER.tar.gz.asc 
 ```
