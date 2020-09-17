@@ -53,7 +53,7 @@ Also copy `naxsi_core.rules` to `/etc/nginx/`.
 
 ### Build naxsi as a dynamic extension for nginx from your distribution package (i.e Ubuntu)
 
-You need to build the module with the same flags as your NGINX server package was compiled
+You need to build the module with the same flags as your NGINX server package was compiled for example via `apt-get source nginx`
 
 Execute this to list them:
 ```shell    
