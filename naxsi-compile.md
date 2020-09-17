@@ -26,7 +26,7 @@ usr@008885ac189c:~$ rm naxsi_$NAXSI_VER.tar.gz.asc
 Next, you need to get the source code for the nginx version you are running (in this example, we are using the nginx from the debian stretch repository) : 
 
 ```shell
-usr@008885ac189c:~$ export NGINX_VER=1.10.3
+usr@008885ac189c:~$ export NGINX_VER=X.YY.Z
 usr@008885ac189c:~$ wget https://nginx.org/download/nginx-$NGINX_VER.tar.gz
 usr@008885ac189c:~$ wget https://nginx.org/download/nginx-$NGINX_VER.tar.gz.asc
 usr@008885ac189c:~$ gpg --recv-key 520A9993A1C052F8
