@@ -50,3 +50,6 @@ As for rules, `$URL*` in match-zone is not enough to specify the target zone.
 $URL_X:/foo|$ARGS_VAR:bar : WRONG
 $URL_X:^/foo$|$ARGS_VAR_X:^bar$ : GOOD
 ```
+
+You can also whitelist by IP/CIDR and all the rules will not be blocked for these ips but logs will be generated.
+For more details look here: [IgnoreIP and IgnoreCIDR](https://github.com/nbs-system/naxsi/wiki/IgnoreIP-and-IgnoreCIDR)
