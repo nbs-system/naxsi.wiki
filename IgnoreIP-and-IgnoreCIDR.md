@@ -8,5 +8,5 @@ Usage:
 
 ```
 IgnoreIP   "1.2.3.4";
-IgnoreCIDR "192.168.0.0/24"
+IgnoreCIDR "192.168.0.0/24";
 ```
