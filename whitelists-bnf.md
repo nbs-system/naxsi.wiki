@@ -52,4 +52,4 @@ $URL_X:^/foo$|$ARGS_VAR_X:^bar$ : GOOD
 ```
 
 You can also whitelist by IP/CIDR and all the rules will not be blocked for these ips but logs will be generated.
-For more details look here: [IgnoreIP and IgnoreCIDR](https://github.com/nbs-system/naxsi/wiki/IgnoreIP-and-IgnoreCIDR)
+For more details look here: [IgnoreIP and IgnoreCIDR](IgnoreIP-and-IgnoreCIDR)
