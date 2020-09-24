@@ -1,1 +1,0 @@
-You can list which IP, CIDR (i.e 192.168.0.1/24), i.e your internal Network, should be always allowed and never blocked. IP is taken from X-Forwarder-for: header. Your loadbalancer, some proxy could add it already, but if not you can add it with "proxy_set_header X-Forwarded-For $remote_addr;"
