@@ -12,7 +12,6 @@
     * [Whitelists](whitelists-bnf)
     * [CheckRules](checkrules-bnf)
     * [RequestDenied](requestdenied-bnf)
-    * [WhitelistFile](WhitelistFile)
   * **location /RequestDenied**
     * return HTTP error code, post-processing ...
 
@@ -38,8 +37,6 @@ http {
    LearningMode;
    #Define where blocked requests go
    DeniedUrl "/50x.html"; 
-   #Whitelist IPs (those will be never blocked, one IP or CIDR per line, IP is taken from X-Forwarder-for: header)
-   WhitelistFile "/etc/nginx/whitelist.txt"
    #CheckRules, determining when naxsi needs to take action
    CheckRule "$SQL >= 8" BLOCK;
    CheckRule "$RFI >= 8" BLOCK;
