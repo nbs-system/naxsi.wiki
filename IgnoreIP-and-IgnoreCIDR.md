@@ -17,6 +17,6 @@ location / {
      CheckRule "$TRAVERSAL >= 4" BLOCK;
      CheckRule "$XSS >= 8" BLOCK;
      root $TEST_NGINX_SERVROOT/html/;
-         index index.html index.htm;
+     index index.html index.htm;
 }
 ```
