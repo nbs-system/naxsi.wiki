@@ -7,8 +7,6 @@ Your load balancer, some proxy could add it already, but if not you can add it w
 Usage:
 
 ```
-
-
 location / {
      SecRulesEnabled;
      IgnoreIP   "1.2.3.4";
